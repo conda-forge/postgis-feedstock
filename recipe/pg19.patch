@@ -1,0 +1,42 @@
+Build PostGIS 3.5.7 against PostgreSQL 19
+
+Backported from upstream stable-3.5 (fixed for 3.5.8):
+- postgis/postgis@2bb671794b "Avoid build issue on PG19"
+  (include <limits.h> for INT_MIN/INT_MAX)
+- postgis/postgis@36edf0d3ef "Build on latest Pg19 master"
+  (flatgeobuf.c only; PG19 removed Int8GetDatum)
+
+diff --git a/postgis/flatgeobuf.c b/postgis/flatgeobuf.c
+index 048e9fb..7a6741b 100644
+--- a/postgis/flatgeobuf.c
++++ b/postgis/flatgeobuf.c
+@@ -311,12 +311,12 @@ static void decode_properties(struct flatgeobuf_decode_ctx *ctx, Datum *values,
+ 			break;
+ 		}
+ 		case flatgeobuf_column_type_byte: {
+-			int8_t value;
+-			if (offset + sizeof(int8_t) > size)
++			char value;
++			if (offset + sizeof(char) > size)
+ 				elog(ERROR, "flatgeobuf: decode_properties: Invalid size for byte value");
+-			memcpy(&value, data + offset, sizeof(int8_t));
+-			values[ci] = Int8GetDatum(value);
+-			offset += sizeof(int8_t);
++			memcpy(&value, data + offset, sizeof(char));
++			values[ci] = CharGetDatum(value);
++			offset += sizeof(char);
+ 			break;
+ 		}
+ 		case flatgeobuf_column_type_ubyte: {
+diff --git a/postgis/gserialized_typmod.c b/postgis/gserialized_typmod.c
+index 2c9f64b..daeaf1a 100644
+--- a/postgis/gserialized_typmod.c
++++ b/postgis/gserialized_typmod.c
+@@ -32,6 +32,7 @@
+ #include <string.h>
+ #include <stdio.h>
+ #include <errno.h>
++#include <limits.h>
+ 
+ #include "utils/elog.h"
+ #include "utils/array.h"
