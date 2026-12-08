@@ -10,6 +10,8 @@ package:
 source:
   url: https://github.com/postgis/postgis/archive/${{ version }}.tar.gz
   sha256: 22f99b7f72a123f69cadb39c1b48bb01752a942d5d7967f939dd6e224a005121
+  patches:
+    - pg19.patch
 
 build:
   number: 5
