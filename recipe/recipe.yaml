@@ -36,6 +36,7 @@ requirements:
     - proj
     - json-c
     - postgresql
+    - postgresql-devel
     - libpq
     - libxml2-devel
     - liblzma-devel
