@@ -31,11 +31,11 @@ libiconv:
 liblzma_devel:
 - '5'
 libpq:
-- '18'
+- '19'
 libxml2_devel:
 - '2.15'
 postgresql:
-- '18'
+- '19'
 proj:
 - '9.9'
 target_platform:
