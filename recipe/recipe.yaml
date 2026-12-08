@@ -37,6 +37,7 @@ requirements:
     - proj
     - json-c
     - postgresql
+    - postgresql-devel
     - protobuf-c
     - libiconv
     - libpq
